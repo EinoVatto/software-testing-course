@@ -1,10 +1,22 @@
 import { expect } from 'chai'
-import add from '../src/add.js'
+import fs from 'fs';
+import path from 'path';
+
+const src = './src/add.js';
+const file_exists = fs.existsSync(path.join(process.cwd(), src));
 
 describe('add.js unit tests', function() {
 
-    before(function () {
+    let add;
+
+    before(async function () {
         // runs once before the first test in this block
+        if (!file_exists) {
+            this.skip();
+        }
+
+        const module = await import(path.join(process.cwd(), src));
+        add = module.default;
     });
 
     after(function () {

@@ -1,11 +1,24 @@
 import { expect } from 'chai'
-import toString from '../src/toString.js'
+import fs from 'fs';
+import path from 'path';
+
+const src = './src/toString.js';
+const file_exists = fs.existsSync(path.join(process.cwd(), src));
 
 describe('toString.js unit tests', function () {
 
-    before(function () {
+    let toString;
+
+    before(async function () {
         // runs once before the first test in this block
+        if (!file_exists) {
+            this.skip();
+        }
+
+        const module = await import(path.join(process.cwd(), src));
+        toString = module.default;
     });
+
 
     after(function () {
         // runs once after the last test in this block

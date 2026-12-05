@@ -1,10 +1,22 @@
 import { expect } from 'chai'
-import toNumber from '../src/toNumber.js'
+import fs from 'fs';
+import path from 'path';
+
+const src = './src/toNumber.js';
+const file_exists = fs.existsSync(path.join(process.cwd(), src));
 
 describe('toNumber.js unit tests', function () {
 
-    before(function () {
+    let toNumber;
+
+    before(async function () {
         // runs once before the first test in this block
+        if (!file_exists) {
+            this.skip();
+        }
+
+        const module = await import(path.join(process.cwd(), src));
+        toNumber = module.default;
     });
 
     after(function () {

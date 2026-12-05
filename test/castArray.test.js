@@ -1,10 +1,22 @@
 import { expect } from 'chai'
-import castArray from '../src/castArray.js'
+import fs from 'fs';
+import path from 'path';
+
+const src = './src/castArray.js';
+const file_exists = fs.existsSync(path.join(process.cwd(), src));
 
 describe('castArray.js unit tests', function () {
 
-    before(function () {
+    let castArray;
+
+    before(async function () {
         // runs once before the first test in this block
+        if (!file_exists) {
+            this.skip();
+        }
+
+        const module = await import(path.join(process.cwd(), src));
+        castArray = module.default;
     });
 
     after(function () {

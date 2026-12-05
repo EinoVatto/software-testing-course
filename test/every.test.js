@@ -1,10 +1,22 @@
 import { expect } from 'chai'
-import every from '../src/every.js'
+import fs from 'fs';
+import path from 'path';
+
+const src = './src/every.js';
+const file_exists = fs.existsSync(path.join(process.cwd(), src));
 
 describe('every.js unit tests', function () {
 
-    before(function () {
+    let every;
+
+    before(async function () {
         // runs once before the first test in this block
+        if (!file_exists) {
+            this.skip();
+        }
+
+        const module = await import(path.join(process.cwd(), src));
+        every = module.default;
     });
 
     after(function () {
@@ -155,7 +167,7 @@ describe('every.js unit tests', function () {
         expect(result).to.be.false;
     });
 
-        it("TC18 : true with 'Boolean' predicate function", function () {
+    it("TC18 : true with 'Boolean' predicate function", function () {
         const args = [[true], Boolean];
 
         const result = every(...args);

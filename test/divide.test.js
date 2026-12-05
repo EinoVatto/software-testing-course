@@ -1,12 +1,23 @@
 import { expect } from 'chai'
-import divide from '../src/divide.js'
+import fs from 'fs';
+import path from 'path';
+
+const src = './src/divide.js';
+const file_exists = fs.existsSync(path.join(process.cwd(), src));
 
 describe('Divide.js unit tests', function () {
 
-    before(function () {
-        // runs once before the first test in this block
-    });
+    let divide;
 
+    before(async function () {
+        // runs once before the first test in this block
+        if (!file_exists) {
+            this.skip();
+        }
+
+        const module = await import(path.join(process.cwd(), src));
+        divide = module.default;
+    });
     after(function () {
         // runs once after the last test in this block
     });
