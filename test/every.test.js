@@ -147,7 +147,7 @@ describe('every.js unit tests', function () {
         expect(result).to.be.false;
     });
 
-    it("TC15 : false with 'Boolean' predicate function 3", function () {
+    it("TC17 : false with 'Boolean' predicate function", function () {
         const args = [[false], Boolean];
 
         const result = every(...args);
@@ -155,7 +155,7 @@ describe('every.js unit tests', function () {
         expect(result).to.be.false;
     });
 
-        it("TC15 : true with 'Boolean' predicate function 3", function () {
+        it("TC18 : true with 'Boolean' predicate function", function () {
         const args = [[true], Boolean];
 
         const result = every(...args);
