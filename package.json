@@ -1,0 +1,21 @@
+{
+  "name": "test_proj_templ",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha --test/unit_test.js --reporter mochawesome --reporter-options code=false",
+    "test:coverage": "c8 --reporter=html npm test" 
+  },
+  "dependencies": {
+  },
+  "devDependencies": {
+    "mocha": "^12.0.3",
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "mochawesome": "^8.1.1"
+  }
+}
