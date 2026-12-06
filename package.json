@@ -10,6 +10,11 @@
     "test": "mocha ./test --reporter mochawesome --reporter-options code=false,json=false",
     "test:coverage": "c8 --reporter=html --reporter=lcov npm test" 
   },
+  "c8": {
+    "exclude": [
+      "src/.internal/**"
+    ]
+  },
   "dependencies": {
   },
   "devDependencies": {
