@@ -105,19 +105,19 @@ describe('toString.js unit tests', function () {
     });
 
     it("TC10 : Array test with positive decimal numbers", function () {
-        const args = [[100.0, 2000.34, 32346.123456]];
+        const args = [[100.00, 2000.34, 32346.123456]];
 
         const result = toString(...args);
 
-        expect(result).to.equal("100.0,2000.34,32346.123456");
+        expect(result).to.equal("100.00,2000.34,32346.123456");
     });
 
     it("TC11 : Array test with negative decimal numbers", function () {
-        const args = [[-100.654, -2.876, -3000.0000000]];
+        const args = [[-100.654, -2.876, -3000.00]];
 
         const result = toString(...args);
 
-        expect(result).to.equal("-100.654,-2.876,-3000.0000000");
+        expect(result).to.equal("-100.654,-2.876,-3000.00");
     });
 
     it("TC12 : Array test with Integers, decimals, and strings", function () {
