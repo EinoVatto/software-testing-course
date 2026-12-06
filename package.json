@@ -12,7 +12,8 @@
   },
   "c8": {
     "exclude": [
-      "src/.internal/**"
+      "src/.internal/**",
+      "test/**"
     ]
   },
   "dependencies": {
