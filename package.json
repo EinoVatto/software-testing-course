@@ -11,6 +11,9 @@
     "test:coverage": "c8 --reporter=html --reporter=lcov npm test" 
   },
   "c8": {
+    "include": [
+      "src/**/*.js"
+    ],
     "exclude": [
       "src/.internal/**",
       "test/**"
