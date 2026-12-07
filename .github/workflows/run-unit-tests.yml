@@ -15,10 +15,10 @@ jobs:
   unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - name: copy repository to runner
+      - name: Copy repository to runner
         uses: actions/checkout@v6
 
-      - name: install Node.js
+      - name: Install Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -41,7 +41,7 @@ jobs:
       - name: Archive coverage report
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
-        with: 
+        with:
           name: code-coverage-report
           path: ./coverage
 
