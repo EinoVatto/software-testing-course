@@ -1,5 +1,6 @@
 # Software Testing Course Project
 
+
 ## Introduction
 
 This repository is part of the COMP.SE.200 – Software Testing course (2026–2027) at Tampere University. The project focuses on creating a test plan and unit tests for a utility library intended for use in a fictional e-commerce frontend.
