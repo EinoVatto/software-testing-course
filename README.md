@@ -12,7 +12,7 @@ The unit tests are located in the `test/` directory.
 
 ## CI workflow
 
-Unit tests are automatically run by GitHub Actions when changes are pushed to the `main` branch and affect the paths specified in the workflow, including source files, tests, package files, or the workflow itself.
+Unit tests are automatically run by GitHub Actions when relevant changes are pushed to the `main` branch or when a pull request targeting main is opened or updated. The workflow is triggered only when changes affect the paths specified in its configuration, including source files, tests, package files, or workflow configuration.
 
 The workflow (`.github/workflows/run-unit-tests.yml`) performs the following steps:
 
@@ -23,7 +23,7 @@ The workflow (`.github/workflows/run-unit-tests.yml`) performs the following ste
 5. Uploads the LCOV coverage report to Coveralls.
 6. Archives the coverage and Mochawesome reports as GitHub Actions artifacts.
 
-The workflow runs on pushes to `main`; it is not configured to run on pull requests.
+The workflow provides automated test validation for both direct pushes to `main` and pull requests targeting `main`, helping identify failing tests before changes are merged.
 
 ## Project structure
 
