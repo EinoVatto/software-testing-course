@@ -1,9 +1,11 @@
 import { expect } from 'chai'
 import fs from 'fs';
 import path from 'path';
+import { pathToFileURL } from 'url';
 
 const src = './src/castArray.js';
-const file_exists = fs.existsSync(path.join(process.cwd(), src));
+const fullPath = path.join(process.cwd(), src);
+const file_exists = fs.existsSync(fullPath);
 
 describe('castArray.js unit tests', function () {
 
@@ -15,7 +17,7 @@ describe('castArray.js unit tests', function () {
             this.skip();
         }
 
-        const module = await import(path.join(process.cwd(), src));
+        const module = await import(pathToFileURL(fullPath).href);
         castArray = module.default;
     });
 
