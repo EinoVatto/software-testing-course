@@ -32,8 +32,8 @@ The workflow provides automated test validation for both direct pushes to `main`
 ├── .github/
 │   └── workflows/
 │       └── run-unit-tests.yml
-├── src/                    # Utility functions under test
-├── test/                   # Unit test suites
+├── src/                     # Utility functions under test
+├── test/                    # Unit test suites
 ├── coverage/                # Generated coverage reports
 ├── mochawesome-report/      # Generated test reports
 ├── package.json
