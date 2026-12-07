@@ -9,6 +9,7 @@ on:
       - 'test/**'
       - 'package.json'
       - 'package-lock.json'
+      - '.github/workflows/run-unit-tests.yml'
 
 jobs:
   unit-tests:
