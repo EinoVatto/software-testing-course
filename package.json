@@ -1,11 +1,10 @@
 {
-  "name": "test_proj_templ",
+  "name": "ecommerce-utility.testing",
   "version": "1.0.0",
-  "description": "",
+  "description": "Unit testing and CI pipeline implementation for utility functions in an e-commerce application, developed as part of the COMP.SE.200 Software Testing course.",
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "test": "mocha ./test --reporter mochawesome --reporter-options code=false,json=false",
     "test:coverage": "c8 --reporter=html --reporter=lcov npm test" 
@@ -15,8 +14,7 @@
       "src/**/*.js"
     ],
     "exclude": [
-      "src/.internal/**",
-      "test/**"
+      "src/.internal/**"
     ]
   },
   "dependencies": {
