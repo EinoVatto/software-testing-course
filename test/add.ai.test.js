@@ -3,8 +3,6 @@ import fs from 'fs';
 import path from 'path';
 import { pathToFileURL } from 'url';
 
-// Määritellään polku suhteessa projektin juurihakemistoon (process.cwd())
-// Huom: vaihda arvoksi './test/add.js', jos testattava tiedosto sijaitsee test-kansiossa
 const src = './src/add.js';
 const fullPath = path.join(process.cwd(), src);
 const fileExists = fs.existsSync(fullPath);
