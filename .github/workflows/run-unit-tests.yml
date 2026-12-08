@@ -9,7 +9,7 @@ on:
       - 'test/**'
       - 'package.json'
       - 'package-lock.json'
-      - '.github/workflows/run-unit-tests.yml'
+      - '.github/workflows/**'
 
   pull_request:
     branches:
