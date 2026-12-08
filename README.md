@@ -1,4 +1,5 @@
 # Software Testing Course Project
+[![Coverage Status](https://coveralls.io/repos/github/EinoVatto/software-testing-course/badge.svg?branch=main)](https://coveralls.io/github/EinoVatto/software-testing-course?branch=main)
 
 ## Introduction
 
